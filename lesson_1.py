@@ -22,7 +22,7 @@ def get_trade_type():
 entry_price = get_positive_number("Enter the entry price: ")
 exit_price = get_positive_number("Enter the exit price: ")
 lot_size = get_positive_number("Enter the lot size: ")
-trade_type = get_positive_number()
+trade_type = get_trade_type()
 
 if trade_type == "buy":
     result = (exit_price - entry_price) * lot_size * 100
