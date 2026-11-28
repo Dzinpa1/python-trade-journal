@@ -6,22 +6,21 @@ def get_positive_number(prompt):
         except ValueError:
             print("Enter a valid number.")
             continue
-
         if number <= 0:
             print("The number must be greater than zero.")
             continue
-
         return number
 
 entry_price = get_positive_number("Enter the entry price: ")
 exit_price = get_positive_number("Enter the exit price: ")
 lot_size = get_positive_number("Enter the lot size: ")
 
-while True:
-    trade_type = input("Buy or sell? ").strip().lower()
-    if trade_type in ("buy", "sell"):
-        break
-    print("Please type buy or sell.")
+def get_trade_type():
+    while True:
+        trade_type = input("buy or sell? ").strip().lower()
+        if trade_type in ("buy", "sell"):
+            return trade_type
+        print("Please type buy or sell.")
 
 if trade_type == "buy":
     result = (exit_price - entry_price) * lot_size * 100
