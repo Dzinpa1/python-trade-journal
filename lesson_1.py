@@ -7,6 +7,7 @@ class Trade:
         self.trade_type = trade_type
 
     ### profit method
+    ## For gold, 1 lot is 100 ounces,
     def profit(self):
         if self.trade_type == "buy":
             return (self.exit_price - self.entry_price) * self.lot_size * 100
@@ -40,10 +41,8 @@ exit_price = get_positive_number("Enter the exit price: ")
 lot_size = get_positive_number("Enter the lot size: ")
 trade_type = get_trade_type()
 
-if trade_type == "buy":
-    result = (exit_price - entry_price) * lot_size * 100
-elif trade_type == "sell":
-    result = (entry_price - exit_price) * lot_size * 100
+trade = Trade(entry_price, exit_price, lot_size, trade_type)
+result = trade.profit()
 if result >= 0:
     print(f"Your profit is {result:.2f}")
 else:
