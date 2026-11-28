@@ -11,9 +11,6 @@ def get_positive_number(prompt):
             continue
         return number
 
-entry_price = get_positive_number("Enter the entry price: ")
-exit_price = get_positive_number("Enter the exit price: ")
-lot_size = get_positive_number("Enter the lot size: ")
 
 def get_trade_type():
     while True:
@@ -21,6 +18,11 @@ def get_trade_type():
         if trade_type in ("buy", "sell"):
             return trade_type
         print("Please type buy or sell.")
+
+entry_price = get_positive_number("Enter the entry price: ")
+exit_price = get_positive_number("Enter the exit price: ")
+lot_size = get_positive_number("Enter the lot size: ")
+trade_type = get_positive_number()
 
 if trade_type == "buy":
     result = (exit_price - entry_price) * lot_size * 100
