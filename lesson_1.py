@@ -1,3 +1,19 @@
+class Trade:
+    ### constructor method
+    def __init__(self, entry_price, exit_price, lot_size, trade_type):
+        self.entry_price = entry_price
+        self.exit_price = exit_price
+        self.lot_size = lot_size
+        self.trade_type = trade_type
+
+    ### profit method
+    def profit(self):
+        if self.trade_type == "buy":
+            return (self.exit_price - self.entry_price) * self.lot_size * 100
+        elif self.trade_type == "sell":
+            return (self.entry_price - self.exit_price) * self.lot_size * 100
+
+
 # Re-prompt until one positive number is entered.
 def get_positive_number(prompt):
     while True:
